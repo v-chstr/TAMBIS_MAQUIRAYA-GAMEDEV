@@ -1,0 +1,66 @@
+[gd_scene load_steps=4 format=3]
+
+; =================================================================
+; GameOverMenu.tscn
+;   GameOverMenu (Control)  [GameOverMenu.gd]
+;   ├── DimRect (ColorRect)
+;   └── CenterContainer
+;        └── VBoxContainer
+;             ├── TitleLabel ("GAME OVER")
+;             ├── RestartButton
+;             └── MainMenuButton
+; =================================================================
+
+[ext_resource type="Script" path="res://Scripts/GameOverMenu.gd" id="scr_go"]
+[ext_resource type="Texture2D" uid="uid://b3gqyj0noubph" path="res://assets/buttons/A_Resume1.png" id="btn_restart"]
+[ext_resource type="Texture2D" uid="uid://k14cxafost21" path="res://assets/buttons/A_Menu1.png" id="btn_menu"]
+
+[node name="GameOverMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("scr_go")
+
+[node name="DimRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 48
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="TextureButton" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("btn_restart")
+
+[node name="MainMenuButton" type="TextureButton" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("btn_menu")
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

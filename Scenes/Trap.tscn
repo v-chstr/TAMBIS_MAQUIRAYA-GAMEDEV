@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://btk83sh3ir2n0"]
+
+[ext_resource type="Script" uid="uid://226mj5smchll" path="res://Scripts/Trap.gd" id="scr_trap"]
+[ext_resource type="Texture2D" uid="uid://ddl46f5h1m785" path="res://assets/enemies/floor_spikes.png" id="tex_spikes"]
+
+[sub_resource type="RectangleShape2D" id="trap_shape"]
+size = Vector2(35, 16)
+
+[node name="Trap" type="Area2D" unique_id=314619522]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("scr_trap")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=44153584]
+position = Vector2(2, 16)
+scale = Vector2(2, 2)
+texture = ExtResource("tex_spikes")
+offset = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1036214469]
+position = Vector2(2.5, -8)
+shape = SubResource("trap_shape")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

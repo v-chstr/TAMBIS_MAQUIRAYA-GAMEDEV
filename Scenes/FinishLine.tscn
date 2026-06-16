@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cdaffo2f53xfa"]
+
+[ext_resource type="Script" uid="uid://0vok4g6advrj" path="res://Scripts/FinishLine.gd" id="scr_finish"]
+
+[sub_resource type="RectangleShape2D" id="finish_shape"]
+size = Vector2(32, 95)
+
+[node name="FinishLine" type="Area2D" unique_id=1064940131]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("scr_finish")
+
+[node name="Pole" type="Polygon2D" parent="." unique_id=1771857372]
+position = Vector2(3.5, -8.058823)
+scale = Vector2(2.1666667, 0.3882353)
+color = Color(0.6, 0.6, 0.65, 1)
+polygon = PackedVector2Array(-3, -90, 3, -90, 3, 80, -3, 80)
+
+[node name="Goal" type="Polygon2D" parent="." unique_id=617512918]
+position = Vector2(-5, -16)
+scale = Vector2(0.49307483, 0.6041667)
+color = Color(1, 0.82, 0.2, 1)
+polygon = PackedVector2Array(3, -88, 60, -64, 3, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=966973376]
+position = Vector2(9, -23.5)
+shape = SubResource("finish_shape")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

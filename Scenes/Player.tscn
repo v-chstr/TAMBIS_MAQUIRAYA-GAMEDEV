@@ -1,0 +1,450 @@
+[gd_scene load_steps=29 format=3]
+
+; =================================================================
+; Player.tscn
+; CharacterBody2D in group "player".
+;   - Sprite2D (unique name %Sprite2D) shows the current animation sheet.
+;   - AnimationPlayer holds 6 clips (idle/run/jump/fall/hurt/death). Each
+;     clip swaps the Sprite2D texture + hframes and cycles the frame.
+;   - AnimationTree (unique name %AnimationTree) is a state machine that
+;     Player.gd drives with state_machine.travel("...").
+;   - Camera2D follows the player.
+; NOTE: Sprite2D scale/offset and the CollisionShape size are reasonable
+;       defaults. Nudge Sprite2D "offset" in the editor if the feet do
+;       not sit exactly on the collision box.
+; =================================================================
+
+[ext_resource type="Script" path="res://Scripts/Player.gd" id="scr_player"]
+[ext_resource type="Texture2D" uid="uid://bc0b2jbo5yhb0" path="res://assets/player/Idle.png" id="tex_idle"]
+[ext_resource type="Texture2D" uid="uid://b4pswt6om6owy" path="res://assets/player/Run.png" id="tex_run"]
+[ext_resource type="Texture2D" uid="uid://crdjnenb80oo8" path="res://assets/player/Jump.png" id="tex_jump"]
+[ext_resource type="Texture2D" uid="uid://dwj61ughdfg2b" path="res://assets/player/Fall.png" id="tex_fall"]
+[ext_resource type="Texture2D" uid="uid://cq1c75hviryw7" path="res://assets/player/Take hit.png" id="tex_hurt"]
+[ext_resource type="Texture2D" uid="uid://cfy4uokuhmm5r" path="res://assets/player/Death.png" id="tex_death"]
+[ext_resource type="Texture2D" uid="uid://bwfulrmgp2ty" path="res://assets/player/Attack1.png" id="tex_attack"]
+
+[sub_resource type="Animation" id="Anim_idle"]
+resource_name = "idle"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("tex_idle")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Anim_run"]
+resource_name = "run"
+length = 0.64
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("tex_run")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.08, 0.16, 0.24, 0.32, 0.4, 0.48, 0.56),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Anim_jump"]
+resource_name = "jump"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("tex_jump")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Anim_fall"]
+resource_name = "fall"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("tex_fall")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Anim_hurt"]
+resource_name = "hurt"
+length = 0.3
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("tex_hurt")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Anim_death"]
+resource_name = "death"
+length = 0.84
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("tex_death")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.24, 0.36, 0.48, 0.6, 0.72),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+
+[sub_resource type="Animation" id="Anim_attack"]
+resource_name = "attack"
+length = 0.4
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("tex_attack")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Anim_RESET"]
+resource_name = "RESET"
+length = 0.001
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("tex_idle")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimLib"]
+_data = {
+"RESET": SubResource("Anim_RESET"),
+"attack": SubResource("Anim_attack"),
+"death": SubResource("Anim_death"),
+"fall": SubResource("Anim_fall"),
+"hurt": SubResource("Anim_hurt"),
+"idle": SubResource("Anim_idle"),
+"jump": SubResource("Anim_jump"),
+"run": SubResource("Anim_run")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="na_idle"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="na_run"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeAnimation" id="na_jump"]
+animation = &"jump"
+
+[sub_resource type="AnimationNodeAnimation" id="na_fall"]
+animation = &"fall"
+
+[sub_resource type="AnimationNodeAnimation" id="na_hurt"]
+animation = &"hurt"
+
+[sub_resource type="AnimationNodeAnimation" id="na_death"]
+animation = &"death"
+
+[sub_resource type="AnimationNodeAnimation" id="na_attack"]
+animation = &"attack"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="trans"]
+xfade_time = 0.0
+
+[sub_resource type="AnimationNodeStateMachine" id="StateMachine"]
+states/Start/position = Vector2(120, 60)
+states/attack/node = SubResource("na_attack")
+states/attack/position = Vector2(320, 360)
+states/death/node = SubResource("na_death")
+states/death/position = Vector2(120, 360)
+states/fall/node = SubResource("na_fall")
+states/fall/position = Vector2(520, 240)
+states/hurt/node = SubResource("na_hurt")
+states/hurt/position = Vector2(120, 240)
+states/idle/node = SubResource("na_idle")
+states/idle/position = Vector2(320, 120)
+states/jump/node = SubResource("na_jump")
+states/jump/position = Vector2(320, 240)
+states/run/node = SubResource("na_run")
+states/run/position = Vector2(520, 120)
+transitions = ["Start", "idle", SubResource("trans"), "idle", "run", SubResource("trans"), "run", "idle", SubResource("trans"), "idle", "jump", SubResource("trans"), "jump", "idle", SubResource("trans"), "idle", "fall", SubResource("trans"), "fall", "idle", SubResource("trans"), "idle", "hurt", SubResource("trans"), "hurt", "idle", SubResource("trans"), "idle", "death", SubResource("trans"), "run", "jump", SubResource("trans"), "jump", "run", SubResource("trans"), "run", "fall", SubResource("trans"), "fall", "run", SubResource("trans"), "jump", "fall", SubResource("trans"), "fall", "jump", SubResource("trans"), "run", "hurt", SubResource("trans"), "jump", "hurt", SubResource("trans"), "fall", "hurt", SubResource("trans"), "run", "death", SubResource("trans"), "fall", "death", SubResource("trans"), "jump", "death", SubResource("trans"), "idle", "attack", SubResource("trans"), "run", "attack", SubResource("trans"), "attack", "idle", SubResource("trans"), "attack", "run", SubResource("trans"), "attack", "death", SubResource("trans")]
+
+[sub_resource type="RectangleShape2D" id="RectShape"]
+size = Vector2(36, 64)
+
+[sub_resource type="RectangleShape2D" id="AttackShape"]
+size = Vector2(46, 56)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("scr_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture = ExtResource("tex_idle")
+hframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource("RectShape")
+
+[node name="AttackHitBox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitBox"]
+position = Vector2(34, 0)
+shape = SubResource("AttackShape")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimLib")
+}
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+unique_name_in_owner = true
+tree_root = SubResource("StateMachine")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+
+[connection signal="body_entered" from="AttackHitBox" to="." method="_on_attack_hit_box_body_entered"]

@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3]
+
+; =================================================================
+; HealthHUD.tscn
+; A CanvasLayer overlay that shows heart icons in the upper-left.
+; Instance this inside Level.tscn — it auto-connects to GameManager.
+; =================================================================
+
+[ext_resource type="Script" path="res://Scripts/HealthHUD.gd" id="scr_hud"]
+
+[node name="HealthHUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("scr_hud")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 300.0
+offset_bottom = 60.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6

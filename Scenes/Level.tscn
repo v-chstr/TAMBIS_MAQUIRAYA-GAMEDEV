@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="TileSet" path="res://Scenes/dungeon_tileset.tres" id="tileset"]
+[ext_resource type="Texture2D" uid="uid://cq4h6uqpsenaq" path="res://assets/backgrounds/bg.png" id="bg"]
+[ext_resource type="PackedScene" path="res://Scenes/HealthHUD.tscn" id="hud"]
+[ext_resource type="Script" path="res://Scripts/MapGenerator.gd" id="scr_mapgen"]
+
+[node name="Level" type="Node2D"]
+
+[node name="HealthHUD" parent="." instance=ExtResource("hud")]
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Background" type="TextureRect" parent="BackgroundLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_set = ExtResource("tileset")
+
+[node name="MapGenerator" type="Node2D" parent="." node_paths=PackedStringArray("tilemap_layer")]
+script = ExtResource("scr_mapgen")
+tilemap_layer = NodePath("../TileMapLayer")

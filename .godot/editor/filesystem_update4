@@ -1,0 +1,3 @@
+res://Scenes/Boss.tscn
+res://Scripts/Boss.gd
+res://Scripts/MapGenerator.gd

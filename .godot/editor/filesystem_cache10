@@ -1,0 +1,63 @@
+63f7b34db8d8cdea90c76aacccf841ec
+::res://::1781603241
+icon.svg::CompressedTexture2D::1395895255541231702::1780816022::1780816034::1::::<><><>0<>0<>e91acb3b7e55862a8214a3f8a1f3249d<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+::res://assets/::1780824734
+::res://assets/backgrounds/::1780824491
+bg.png::CompressedTexture2D::5956211274912501988::1780821431::1780824491::1::::<><><>0<>0<>1243bca9cb693b6de16c9a052d42be1b<>res://.godot/imported/bg.png-91decb4fb8b26baf0919e254033d2dee.ctex::
+::res://assets/buttons/::1780825262
+A_Back1.png::CompressedTexture2D::2914776064504012942::1780824762::1780824762::1::::<><><>0<>0<>acc6dd09344df0487d53eeab82a46f59<>res://.godot/imported/A_Back1.png-1e66decb76ad2531cbbbedbea2d4ca22.ctex::
+A_Easy1.png::CompressedTexture2D::3470227420407924674::1780824838::1780824838::1::::<><><>0<>0<>ecec08b74103df92ff67d5d51cb94208<>res://.godot/imported/A_Easy1.png-088659fe80492d02868e1a208148b436.ctex::
+A_Hard1.png::CompressedTexture2D::7084496494588624208::1780824927::1780824927::1::::<><><>0<>0<>b5a74c81b342a8df83cd44b71b9a7398<>res://.godot/imported/A_Hard1.png-5366972190827e09cca7fec0d73077eb.ctex::
+A_Menu1.png::CompressedTexture2D::757327830647584780::1780825006::1780825006::1::::<><><>0<>0<>5df472a7ea10db8c5fe9c769fc8e3dde<>res://.godot/imported/A_Menu1.png-82812c5ca45eada5d5c7ffc71e37a5a2.ctex::
+A_No1.png::CompressedTexture2D::8832579513962785475::1780825262::1780825262::1::::<><><>0<>0<>31731d61505beb2af0db91e7dbc1a1d4<>res://.godot/imported/A_No1.png-bbea1d117ce46c230da167a32d8deb37.ctex::
+A_Normal2.png::CompressedTexture2D::8540005238618264208::1780824871::1780824871::1::::<><><>0<>0<>1f35a36f1db20b587270657aecf26e9e<>res://.godot/imported/A_Normal2.png-2efe2a538122b3e22282f60ed9572c67.ctex::
+A_Play1.png::CompressedTexture2D::4811143108356343583::1780824942::1780824942::1::::<><><>0<>0<>f2f971c910a54ca99496cebd2ee870f8<>res://.godot/imported/A_Play1.png-eb960f56b956b4ff6b0ffe70b47b563c.ctex::
+A_Quit1.png::CompressedTexture2D::8040546258226089186::1780825223::1780825223::1::::<><><>0<>0<>1eddf777e63a1c7bd8fc8843b35ea9c4<>res://.godot/imported/A_Quit1.png-9b927474cd57a08bb81c785342a73de5.ctex::
+A_Resume1.png::CompressedTexture2D::4365109414960766057::1780824791::1780824791::1::::<><><>0<>0<>a22dc9c5b751bef9135f7cae37d9a141<>res://.godot/imported/A_Resume1.png-9f04608c3c202c072edec7c1be7bf89c.ctex::
+A_Yes1.png::CompressedTexture2D::9163224623150394896::1780825247::1780825247::1::::<><><>0<>0<>8402b9ff8483aa9ef3830fcd72830b22<>res://.godot/imported/A_Yes1.png-109447a92c0fc4da3314ce619ab09c2d.ctex::
+::res://assets/enemies/::1780825972
+Boss.png::CompressedTexture2D::4249820576727015669::1780822939::1780824480::1::::<><><>0<>0<>c75ece0225300315229d80501612ace3<>res://.godot/imported/Boss.png-e7dffc8914db1412a567f79c897d39e4.ctex::
+floor_spikes.png::CompressedTexture2D::7394353199003522784::1780825846::1780825972::1::::<><><>0<>0<>3f34ef290daf914801466b4401543946<>res://.godot/imported/floor_spikes.png-0a1b408b0409381c40a33b4019487c45.ctex::
+goblins.png::CompressedTexture2D::83751810765035041::1780824463::1780824464::1::::<><><>0<>0<>1fb7e2c07b87ebae54deb52a012db423<>res://.godot/imported/goblins.png-b4b025cdeba0453b1ac672426885283e.ctex::
+::res://assets/items/::1780823642
+heart.png::CompressedTexture2D::3185928287772122627::1780823642::1780823642::1::::<><><>0<>0<>b06cb3a0585c4696afdd51f2ae5af8fb<>res://.godot/imported/heart.png-29e909d82efa9ea29c8a8de46d72e21d.ctex::
+heart_animated_1.png::CompressedTexture2D::9158346247295595407::1780823169::1780823169::1::::<><><>0<>0<>8817eb6c8c48df4a5f08a99d13348111<>res://.godot/imported/heart_animated_1.png-c9ce7b5973db429600ad7e8709e8e207.ctex::
+::res://assets/player/::1780821715
+Attack1.png::CompressedTexture2D::115945059641668898::1780816460::1780816460::1::::<><><>0<>0<>f6d7b610c25320d381c6dda1b721b11a<>res://.godot/imported/Attack1.png-f5ccbad5a4b3a3f1b39ffdc7e6ea3da4.ctex::
+Attack2.png::CompressedTexture2D::4287653943626274345::1780816460::1780816460::1::::<><><>0<>0<>80c71b387eb052f948eca6ba07fa13a9<>res://.godot/imported/Attack2.png-601ddda3c7bd2b64bf1e50f5bc1980ec.ctex::
+Death.png::CompressedTexture2D::5175127912035619597::1780816460::1780816460::1::::<><><>0<>0<>bac18d6c9529d5513904492c33b5cb16<>res://.godot/imported/Death.png-7d42649ecd5a0aae4976d84ba8ea6cba.ctex::
+Fall.png::CompressedTexture2D::8723925728377932007::1780816460::1780816460::1::::<><><>0<>0<>a5e0e820662d51fccb1a3c04113b429a<>res://.godot/imported/Fall.png-6a682decdbd0a7c1db1da785a7c8cbec.ctex::
+flag.png::CompressedTexture2D::972316851201419537::1780821715::1780821715::1::::<><><>0<>0<>0a35ade24fe12225bc3523af08c309ce<>res://.godot/imported/flag.png-b8b21934f29684412476c2c9bc299819.ctex::
+Idle.png::CompressedTexture2D::2578517223180952055::1780816460::1780816460::1::::<><><>0<>0<>f46b0ffa081a153fcd52e4f8f3359a10<>res://.godot/imported/Idle.png-1b51cf30155e726005fa1added7d3405.ctex::
+Jump.png::CompressedTexture2D::5972814741016985581::1780816460::1780816460::1::::<><><>0<>0<>a5c33ea335e67b5182fb72fcc9b42015<>res://.godot/imported/Jump.png-eda5777adbb26204a1afdcf2d2ada9ed.ctex::
+Run.png::CompressedTexture2D::4453996055328597876::1780816460::1780816460::1::::<><><>0<>0<>5c3008f462db4ce438cd9bf397974fa6<>res://.godot/imported/Run.png-2f1cab1d32171d2af01e0fdcc68f0bfd.ctex::
+Take hit.png::CompressedTexture2D::5949716854070430548::1780816460::1780816460::1::::<><><>0<>0<>529475b39df4a61294a05eb208d169fc<>res://.godot/imported/Take hit.png-5fe83d6946332dcfd12f472bcae3a192.ctex::
+::res://assets/tiles/::1781599843
+Dungeon Tile Set.png::CompressedTexture2D::5326832080887261046::1781599779::1781599779::1::::<><><>0<>0<>d8f72141d19374390210da39f6c07458<>res://.godot/imported/Dungeon Tile Set.png-c10e976888dbc835aae3b19ea5ae39f6.ctex::
+::res://Scenes/::1781600341
+Boss.tscn::PackedScene::-1::1781601942::0::1::::<><><>0<>0<><>::res://Scripts/Boss.gd<>uid://b1sv6oet7rwbt::::res://assets/enemies/Boss.png
+dungeon_tileset.tres::TileSet::-1::1781603016::0::1::::<><><>0<>0<><>::uid://ch5me752et6jq::::res://assets/tiles/Dungeon Tile Set.png
+Enemy.tscn::PackedScene::2428910863920450501::1780831000::0::1::::<><><>0<>0<><>::uid://d150d106o1qcr::::res://Scripts/Enemy.gd<>uid://bgtm6m67ls2l::::res://assets/enemies/goblins.png
+FinishLine.tscn::PackedScene::4983721189538671782::1781600341::0::1::::<><><>0<>0<><>::uid://0vok4g6advrj::::res://Scripts/FinishLine.gd
+GameOverMenu.tscn::PackedScene::-1::1780826982::0::1::::<><><>0<>0<><>::res://Scripts/GameOverMenu.gd<>uid://b3gqyj0noubph::::res://assets/buttons/A_Resume1.png<>uid://k14cxafost21::::res://assets/buttons/A_Menu1.png
+HealthHUD.tscn::PackedScene::-1::1780831699::0::1::::<><><>0<>0<><>::res://Scripts/HealthHUD.gd
+Level.tscn::PackedScene::-1::1781601138::0::1::::<><><>0<>0<><>::res://Scenes/dungeon_tileset.tres<>uid://cq4h6uqpsenaq::::res://assets/backgrounds/bg.png<>res://Scenes/HealthHUD.tscn<>res://Scripts/MapGenerator.gd
+MainMenu.tscn::PackedScene::-1::1780826957::0::1::::<><><>0<>0<><>::res://Scripts/MainMenu.gd<>uid://cq4h6uqpsenaq::::res://assets/backgrounds/bg.png<>uid://cass3avs4lnrb::::res://assets/buttons/A_Play1.png<>uid://bppaeyh3ixava::::res://assets/buttons/A_Easy1.png<>uid://c761vfji6r36k::::res://assets/buttons/A_Hard1.png<>uid://dms5vfgmxuarq::::res://assets/buttons/A_Quit1.png
+Player.tscn::PackedScene::-1::1780848256::0::1::::<><><>0<>0<><>::res://Scripts/Player.gd<>uid://bc0b2jbo5yhb0::::res://assets/player/Idle.png<>uid://b4pswt6om6owy::::res://assets/player/Run.png<>uid://crdjnenb80oo8::::res://assets/player/Jump.png<>uid://dwj61ughdfg2b::::res://assets/player/Fall.png<>uid://cq1c75hviryw7::::res://assets/player/Take hit.png<>uid://cfy4uokuhmm5r::::res://assets/player/Death.png<>uid://bwfulrmgp2ty::::res://assets/player/Attack1.png
+terrain_tileset.tres::TileSet::250380729296076419::1780828530::0::1::::<><><>0<>0<><>::uid://ddgi8o7p7g4v4::::res://assets/tiles/Terrain (16x16).png
+Trap.tscn::PackedScene::3742707110864460423::1780828541::0::1::::<><><>0<>0<><>::uid://226mj5smchll::::res://Scripts/Trap.gd<>uid://ddl46f5h1m785::::res://assets/enemies/floor_spikes.png
+WinMenu.tscn::PackedScene::-1::1780826982::0::1::::<><><>0<>0<><>::res://Scripts/WinMenu.gd<>uid://cass3avs4lnrb::::res://assets/buttons/A_Play1.png<>uid://k14cxafost21::::res://assets/buttons/A_Menu1.png
+::res://Scripts/::1781600151
+AdvancedTrap.gd::GDScript::2031305990957912905::1780829260::0::1::::<>Area2D<><>0<>0<><>::
+Boss.gd::GDScript::820520726957364759::1780827708::0::1::::<>CharacterBody2D<><>0<>0<><>::
+Enemy.gd::GDScript::9047628006146276197::1780846581::0::1::::<>CharacterBody2D<><>0<>0<><>::
+FinishLine.gd::GDScript::1798942453478465943::1780826077::0::1::::<>Area2D<><>0<>0<><>::
+GameManager.gd::GDScript::4480705631077824868::1780829270::0::1::::<>Node<><>0<>0<><>::
+GameOverMenu.gd::GDScript::3725034441714743489::1780826028::0::1::::<>Control<><>0<>0<><>::
+HealthHUD.gd::GDScript::7267893973693287504::1780831699::0::1::::<>CanvasLayer<><>0<>0<><>::
+HeartItem.gd::GDScript::6471437503488245188::1780829260::0::1::::<>Area2D<><>0<>0<><>::
+MainMenu.gd::GDScript::8879447866810882523::1780826028::0::1::::<>Control<><>0<>0<><>::
+MapGenerator.gd::GDScript::2382811945406182864::1781602998::0::1::::<>Node2D<><>0<>0<><>::
+Player.gd::GDScript::611111607498505193::1781601375::0::1::::<>CharacterBody2D<><>0<>0<><>::
+Trap.gd::GDScript::1952741153777351981::1780846267::0::1::::<>Area2D<><>0<>0<><>::
+WinMenu.gd::GDScript::745754958247503967::1780826028::0::1::::<>Control<><>0<>0<><>::

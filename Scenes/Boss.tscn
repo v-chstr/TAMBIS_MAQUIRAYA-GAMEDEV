@@ -1,0 +1,54 @@
+[gd_scene load_steps=4 format=3]
+
+; =================================================================
+; Boss.tscn  (bigger / faster / harder-hitting variant - uses Boss.png)
+;   Boss (CharacterBody2D)  [Boss.gd]
+;   ├── Sprite2D (%Sprite2D)   (scaled up to look boss-sized)
+;   ├── CollisionShape2D
+;   └── HitBox (Area2D)
+; =================================================================
+
+[ext_resource type="Script" path="res://Scripts/Boss.gd" id="scr_boss"]
+[ext_resource type="Texture2D" uid="uid://b1sv6oet7rwbt" path="res://assets/enemies/Boss.png" id="tex_boss"]
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(70, 96)
+
+[sub_resource type="RectangleShape2D" id="hit_shape"]
+size = Vector2(80, 104)
+
+[node name="Boss" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("scr_boss")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -27)
+texture = ExtResource("tex_boss")
+hframes = 8
+vframes = 8
+scale = Vector2(1.2, 1.2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("body_shape")
+
+[node name="HitBox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("hit_shape")
+
+[node name="WallCheck" type="RayCast2D" parent="."]
+unique_name_in_owner = true
+target_position = Vector2(40, 0)
+collision_mask = 1
+
+[node name="LedgeCheck" type="RayCast2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(35, 40)
+target_position = Vector2(0, 20)
+collision_mask = 1
+
+[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]

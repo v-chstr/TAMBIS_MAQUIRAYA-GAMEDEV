@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://baut2o7x62lov"]
+
+[ext_resource type="Script" uid="uid://d150d106o1qcr" path="res://Scripts/Enemy.gd" id="scr_enemy"]
+[ext_resource type="Texture2D" uid="uid://bgtm6m67ls2l" path="res://assets/enemies/goblins.png" id="tex_goblin"]
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(44, 70)
+
+[sub_resource type="RectangleShape2D" id="hit_shape"]
+size = Vector2(64, 76)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=430373773]
+collision_layer = 4
+script = ExtResource("scr_enemy")
+speed = null
+gravity = null
+damage = null
+patrol_distance = null
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=648467153]
+unique_name_in_owner = true
+position = Vector2(0, -1)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("tex_goblin")
+hframes = 5
+vframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1488930261]
+shape = SubResource("body_shape")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=2101114809]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1560602862]
+position = Vector2(6, 0)
+shape = SubResource("hit_shape")
+
+[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]

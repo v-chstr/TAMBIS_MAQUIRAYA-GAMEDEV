@@ -1,0 +1,80 @@
+[gd_scene load_steps=7 format=3]
+
+; =================================================================
+; MainMenu.tscn
+;   MainMenu (Control)  [MainMenu.gd]
+;   ├── Background (TextureRect)
+;   └── CenterContainer
+;        └── VBoxContainer
+;             ├── PlayButton
+;             ├── EasyButton  (%EasyButton)
+;             ├── HardButton  (%HardButton)
+;             └── QuitButton
+; Button "pressed" signals are connected at the bottom.
+; =================================================================
+
+[ext_resource type="Script" path="res://Scripts/MainMenu.gd" id="scr_menu"]
+[ext_resource type="Texture2D" uid="uid://cq4h6uqpsenaq" path="res://assets/backgrounds/bg.png" id="bg"]
+[ext_resource type="Texture2D" uid="uid://cass3avs4lnrb" path="res://assets/buttons/A_Play1.png" id="btn_play"]
+[ext_resource type="Texture2D" uid="uid://bppaeyh3ixava" path="res://assets/buttons/A_Easy1.png" id="btn_easy"]
+[ext_resource type="Texture2D" uid="uid://c761vfji6r36k" path="res://assets/buttons/A_Hard1.png" id="btn_hard"]
+[ext_resource type="Texture2D" uid="uid://dms5vfgmxuarq" path="res://assets/buttons/A_Quit1.png" id="btn_quit"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("scr_menu")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PlayButton" type="TextureButton" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("btn_play")
+
+[node name="EasyButton" type="TextureButton" parent="CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("btn_easy")
+
+[node name="HardButton" type="TextureButton" parent="CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("btn_hard")
+
+[node name="QuitButton" type="TextureButton" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("btn_quit")
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/EasyButton" to="." method="_on_easy_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/HardButton" to="." method="_on_hard_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
